@@ -1,0 +1,28 @@
+# Locked stack for Qwen3-Coder-30B-A3B-Instruct-FP8 + vLLM on RTX 6000 Ada
+#
+# PyTorch MUST be installed from the official CUDA index (see setup.sh):
+#   https://download.pytorch.org/whl/cu128
+#   torch==2.8.0+cu128  torchvision==0.23.0+cu128  torchaudio==2.8.0+cu128
+#
+# Why cu128 not cu124? Official cu124 index only goes up to torch 2.6.0.
+# vLLM 0.10.2 requires torch 2.8.0 — cu128 is the matching official CUDA build.
+
+# --- installed via setup.sh step 1 (PyTorch cu128 index) ---
+# torch==2.8.0+cu128
+# torchvision==0.23.0+cu128
+# torchaudio==2.8.0+cu128
+xformers==0.0.32.post1
+
+# --- Hugging Face ---
+transformers==4.57.6
+tokenizers==0.22.2
+accelerate==1.6.0
+safetensors==0.5.3
+huggingface-hub==0.36.2
+
+# --- vLLM inference server ---
+vllm==0.10.2
+
+# --- clients / vision helpers ---
+openai==1.99.1
+qwen-vl-utils==0.0.14

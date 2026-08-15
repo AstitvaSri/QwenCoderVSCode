@@ -1,0 +1,59 @@
+{
+  "description": "Qwen3-VL HTTP worker for Coder vision delegation (port 18767).",
+  "stack": "qwen3-vl-worker",
+  "service": "qwen_vl_cpu_worker",
+  "port": 18767,
+  "modelId": "Qwen/Qwen3-VL-8B-Instruct",
+  "startScript": "bash serve-vl-worker.sh",
+  "deviceModes": {
+    "1": {
+      "name": "gpu",
+      "backend": "transformers-gpu",
+      "vramGb": "~17",
+      "runsWithCoder": false,
+      "note": "Stop serve-agent.sh first. Fast (~0.7s small image, ~5s 512px)."
+    },
+    "2": {
+      "name": "mixed",
+      "backend": "transformers-mixed",
+      "vramGb": "~4 default (QWEN_VL_GPU_GB)",
+      "runsWithCoder": true,
+      "note": "Partial GPU + CPU offload; may OOM if GPU nearly full."
+    },
+    "3": {
+      "name": "cpu",
+      "backend": "transformers-cpu",
+      "ramGb": "~32",
+      "runsWithCoder": true,
+      "note": "Default. Slow (~80s+ per image) but Coder keeps GPU."
+    }
+  },
+  "serveCommands": {
+    "interactive": "./run.sh qwen_vl_cpu_worker.py serve",
+    "wrapper": "bash serve-vl-worker.sh",
+    "gpuNonInteractive": "./run.sh qwen_vl_cpu_worker.py serve --device-mode gpu",
+    "cpuNonInteractive": "./run.sh qwen_vl_cpu_worker.py serve --device-mode cpu --no-prompt",
+    "envOverride": "QWEN_VL_DEVICE_MODE=1|2|3 or gpu|mixed|cpu"
+  },
+  "urls": {
+    "localhost": "http://127.0.0.1:18767",
+    "health": "http://127.0.0.1:18767/health",
+    "vision": "http://127.0.0.1:18767/v1/vision"
+  },
+  "coderUrls": {
+    "localhost": "http://127.0.0.1:18765/v1"
+  },
+  "envVars": {
+    "QWEN_VL_WORKER_URL": "http://127.0.0.1:18767",
+    "QWEN_CODER_URL": "http://127.0.0.1:18765/v1",
+    "QWEN_VL_DEVICE_MODE": "1|2|3 or gpu|mixed|cpu",
+    "QWEN_VL_GPU_GB": "GPU slice for mixed mode (default 4)",
+    "QWEN_VL_MAX_NEW_TOKENS": "4096 (default, uncapped for delegation)"
+  },
+  "bridge": {
+    "script": "./run.sh qwen_coder_vl_agent.py",
+    "demo": "./run.sh qwen_coder_vl_agent.py --demo",
+    "demoRefine": "./run.sh qwen_coder_vl_agent.py --demo-refine"
+  },
+  "gpuExclusivity": "Full GPU mode (1) and Coder vLLM cannot share the RTX 6000 Ada (~49 GB). Pick one, or use mixed/CPU for VL while Coder runs."
+}

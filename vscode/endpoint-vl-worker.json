@@ -1,0 +1,18 @@
+{
+  "description": "Run bash scripts/print_vl_worker_endpoint.sh after serve-vl-worker.sh to refresh.",
+  "port": 18767,
+  "modelId": "Qwen/Qwen3-VL-8B-Instruct",
+  "urls": {
+    "localhost": "http://127.0.0.1:18767",
+    "lan": "http://<gpu-lan-ip>:18767",
+    "health": "http://127.0.0.1:18767/health",
+    "vision": "http://127.0.0.1:18767/v1/vision"
+  },
+  "coderUrls": {
+    "localhost": "http://127.0.0.1:18765/v1"
+  },
+  "notes": [
+    "See vscode/vl-worker-modes.json for GPU/mixed/CPU modes.",
+    "Bridge: ./run.sh qwen_coder_vl_agent.py --demo"
+  ]
+}

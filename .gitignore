@@ -1,0 +1,9 @@
+web.json
+**/__pycache__/
+*.pyc
+.cache/
+TEMP/*
+!TEMP/.gitkeep
+.tmp/
+logs_*.txt
+*.log

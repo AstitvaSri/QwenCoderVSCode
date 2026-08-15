@@ -1,0 +1,16 @@
+{
+  "description": "Run bash scripts/print_endpoint.sh after serve-agent.sh to refresh LAN IP.",
+  "port": 18765,
+  "modelId": "Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8",
+  "apiKey": "EMPTY",
+  "listenHost": "0.0.0.0",
+  "urls": {
+    "localhost": "http://127.0.0.1:18765/v1",
+    "lan": "http://<gpu-lan-ip>:18765/v1"
+  },
+  "preferredForRemoteVscode": "lan",
+  "notes": [
+    "Refresh with: bash scripts/print_endpoint.sh",
+    "Remote-SSH: prefer http://127.0.0.1:18765/v1"
+  ]
+}

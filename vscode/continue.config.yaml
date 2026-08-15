@@ -1,0 +1,56 @@
+# Copy or merge into ~/.continue/config.yaml
+# Then restart Continue / reload VS Code.
+#
+# Endpoint assumes vLLM from this repo:
+#   bash serve-agent.sh
+# Default apiBase is loopback for VS Code Remote-SSH / GPU host.
+# Laptop-local Continue (no Remote-SSH): change apiBase to http://10.1.72.103:18765/v1
+# Or run: bash scripts/detect_remote_ssh.sh  and use recommendedBaseUrl
+
+name: Local Qwen3-Coder
+version: 1.0.0
+schema: v1
+
+models:
+  - name: Qwen3-Coder-30B Local (vLLM)
+    provider: openai
+    model: Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8
+    apiBase: http://127.0.0.1:18765/v1
+    apiKey: EMPTY
+    roles:
+      - chat
+      - edit
+      - apply
+      - autocomplete
+    defaultCompletionOptions:
+      temperature: 0.2
+      topP: 0.8
+      maxTokens: 4096
+      contextLength: 32768
+
+  - name: Qwen3-Coder-30B LAN (vLLM)
+    provider: openai
+    model: Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8
+    apiBase: http://10.1.72.103:18765/v1
+    apiKey: EMPTY
+    roles:
+      - chat
+      - edit
+      - apply
+
+tabAutocompleteModel:
+  name: Qwen3-Coder-30B Local (vLLM)
+  provider: openai
+  model: Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8
+  apiBase: http://127.0.0.1:18765/v1
+  apiKey: EMPTY
+
+# Prefer Agent mode in the Continue UI for terminal + multi-file edits.
+context:
+  - provider: code
+  - provider: docs
+  - provider: diff
+  - provider: terminal
+  - provider: problems
+  - provider: folder
+  - provider: codebase

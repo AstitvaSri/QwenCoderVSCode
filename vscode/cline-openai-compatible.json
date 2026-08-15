@@ -1,0 +1,35 @@
+{
+  "description": "Values to enter in the Cline sidebar → Settings (OpenAI Compatible). Not auto-loaded; use with vscode_todo.md.",
+  "apiProvider": "openai-compatible",
+  "openAiCompatible": {
+    "baseUrlRemoteSsh": "http://127.0.0.1:18765/v1",
+    "baseUrl": "http://127.0.0.1:18765/v1",
+    "baseUrlLan": "http://10.1.72.103:18765/v1",
+    "apiKey": "EMPTY",
+    "modelId": "Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8"
+  },
+  "remoteSsh": {
+    "use": "baseUrlRemoteSsh",
+    "installExtensionOn": "SSH: remote host (not Local)",
+    "detectCommand": "bash scripts/detect_remote_ssh.sh"
+  },
+  "recommended": {
+    "temperature": 0.2,
+    "maxTokens": 8192,
+    "autoApprove": {
+      "readFiles": true,
+      "editFiles": false,
+      "executeCommands": false,
+      "browser": false,
+      "mcp": false
+    },
+    "notes": [
+      "Remote-SSH window: use http://127.0.0.1:18765/v1 and install Cline on the SSH remote.",
+      "Laptop-local VS Code (no Remote-SSH): use http://10.1.72.103:18765/v1",
+      "Run bash scripts/detect_remote_ssh.sh in the integrated terminal and paste recommendedBaseUrl into Cline.",
+      "Prefer 127.0.0.1 over localhost to avoid IPv6 issues.",
+      "Leave edit/execute on manual approve until you trust the setup.",
+      "vLLM has no API auth — LAN/VPN only; do not expose 18765 publicly."
+    ]
+  }
+}
